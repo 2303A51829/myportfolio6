@@ -1,0 +1,173 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Delivery App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f8f8f8;
+    }
+
+    header {
+      background: #ff5722;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card img {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    button {
+      background: #ff5722;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #e64a19;
+    }
+
+    .cart {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      width: 300px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .cart h2 {
+      margin: 0 0 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 5px 0;
+    }
+
+    .checkout-btn {
+      margin-top: 15px;
+      width: 100%;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🍔 Food Delivery App</header>
+
+  <div class="container" id="menu">
+    <!-- Food items will be loaded here -->
+  </div>
+
+  <div class="cart" id="cart">
+    <h2>🛒 Your Cart</h2>
+    <div id="cart-items"></div>
+    <p><strong>Total: ₹<span id="total">0</span></strong></p>
+    <button class="checkout-btn">Checkout</button>
+  </div>
+
+  <script>
+    const menuItems = [
+      { id: 1, name: "Cheese Pizza", price: 250, img: "https://source.unsplash.com/300x200/?pizza" },
+      { id: 2, name: "Veg Burger", price: 150, img: "https://source.unsplash.com/300x200/?burger" },
+      { id: 3, name: "Pasta", price: 200, img: "https://source.unsplash.com/300x200/?pasta" },
+      { id: 4, name: "French Fries", price: 120, img: "https://source.unsplash.com/300x200/?fries" },
+      { id: 5, name: "Cold Coffee", price: 100, img: "https://source.unsplash.com/300x200/?coffee" }
+    ];
+
+    let cart = [];
+
+    function renderMenu() {
+      const menu = document.getElementById("menu");
+      menuItems.forEach(item => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <h3>${item.name}</h3>
+          <p class="price">₹${item.price}</p>
+          <button onclick="addToCart(${item.id})">Add to Cart</button>
+        `;
+        menu.appendChild(card);
+      });
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(food => food.id === id);
+      cart.push(item);
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartContainer = document.getElementById("cart-items");
+      const totalElement = document.getElementById("total");
+      cartContainer.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        const cartItem = document.createElement("div");
+        cartItem.classList.add("cart-item");
+        cartItem.innerHTML = `
+          ${item.name} - ₹${item.price}
+          <button onclick="removeFromCart(${index})">❌</button>
+        `;
+        cartContainer.appendChild(cartItem);
+      });
+
+      totalElement.innerText = total;
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
